@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jan Cabanatan - Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #e4e4e7;
+    background: #0a0a0a;
+    overflow-x: hidden;
+  }
+  
+  header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+  
+  .nav-links a {
+    color: #a1a1aa;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  
+  .nav-links a:hover {
+    color: #e4e4e7;
+  }
+  
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s ease;
+  }
+  
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+  
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    margin-top: 80px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.7);
+    z-index: 0;
+  }
+  
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite;
+    z-index: 0;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: #667eea;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  .hero h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .hero p {
+    font-size: 1.3rem;
+    color: #a1a1aa;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  
+  .btn-group {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    color: #e4e4e7;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .btn-secondary:hover {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    transform: translateY(-3px);
+  }
+  
+  section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.85);
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  section > * {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .section-subtitle {
+    text-align: center;
+    color: #71717a;
+    margin-bottom: 4rem;
+    font-size: 1.1rem;
+  }
+  
+  /* Projects Grid */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+  
+  .project-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  
+  .project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(102, 126, 234, 0.5);
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+  }
+  
+  .project-card:hover::before {
+    opacity: 1;
+  }
+  
+  .project-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .project-card p {
+    color: #a1a1aa;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .tag {
+    background: rgba(102, 126, 234, 0.2);
+    color: #a5b4fc;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  
+  .skill-category {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+  }
+  
+  .skill-category:hover {
+    border-color: rgba(102, 126, 234, 0.5);
+    transform: translateY(-5px);
+  }
+  
+  .skill-category h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: #667eea;
+  }
+  
+  .skill-list {
+    list-style: none;
+  }
+  
+  .skill-list li {
+    padding: 0.5rem 0;
+    color: #a1a1aa;
+    display: flex;
+    align-items: center;
+  }
+  
+  .skill-list li::before {
+    content: '→';
+    color: #667eea;
+    margin-right: 0.8rem;
+    font-weight: bold;
+  }
+  
+  .about {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 30px;
+    padding: 4rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .about p {
+    font-size: 1.2rem;
+    line-height: 2;
+    color: #a1a1aa;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .contact {
+    text-align: center;
+  }
+  
+  .contact-info {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+  }
+  
+  .contact-info a {
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .contact-info a:hover {
+    color: #764ba2;
+  }
+  
+  /* Footer */
+  footer {
+    background: rgba(10, 10, 10, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding: 2rem;
+    color: #71717a;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    
+    .hero p {
+      font-size: 1.1rem;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+    }
+    
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .btn-group {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .btn {
+      width: 100%;
+      max-width: 300px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .navbar {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem;
+    }
+    
+    .nav-links {
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .hero h1 {
+      font-size: 2rem;
+    }
+    
+    .hero p {
+      font-size: 1rem;
+    }
+    
+    .about {
+      padding: 2rem;
+    }
+    
+    section {
+      padding: 4rem 1.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <h1 class="logo">JC</h1>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero" style="background-image: url('your-hero-image.jpg');">
+    <div class="hero-content">
+      <p class="hero-subtitle">Web & App Developer</p>
+      <h1>Jan Cabanatan </h1>
+      <p>I craft beautiful digital experiences through clean code and innovative design. Specialized in building modern web applications that make a difference.</p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" style="background-image: url('your-projects-image.jpg');">
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-subtitle">A selection of recent work that showcases my skills and passion</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Gamezone</h3>
+        <p>Your one-stop hub for the latest gaming news, reviews, and guides. Stay updated, discover new games, and level up your gaming experience!</p>
+        <div class="project-tags">
+          <span class="tag">Game</span>
+          <span class="tag">Trailers</span>
+          <span class="tag">Reviews</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <h3>Cafebarra</h3>
+        <p>CafeBarra is a cozy café offering freshly brewed coffee, delicious pastries, and a relaxing atmosphere. It's the perfect place to unwind, catch up with friends, or enjoy a quiet moment with your favorite drink.</p>
+        <div class="project-tags">
+          <span class="tag">Coffee</span>
+          <span class="tag">Delivery App</span>
+          <span class="tag">Food</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <h3>Nurtura</h3>
+        <p>A wellness app designed to support your mind and body through guided activities, healthy habits, and daily motivation. Track your progress, reduce stress, and improve your overall well-being anytime, anywhere.</p>
+        <div class="project-tags">
+          <span class="tag">Fitness Tracker</span>
+          <span class="tag">Health</span>
+          <span class="tag">Diet</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="skills" style="background-image: url('your-skills-image.jpg');">
+    <h2 class="section-title">Skills & Expertise</h2>
+    <p class="section-subtitle">Technologies and tools I work with</p>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3>Frontend</h3>
+        <ul class="skill-list">
+          <li>HTML, CSS, JavaScript, TypeScript</li>
+          <li>React, Vue, Next.js, Nuxt</li>
+          <li>Tailwind CSS, responsive design, animations, gradients, dark/light mode</li>
+          <li>Navigation, buttons, forms, project cards, hero sections</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+        <h3>Backend</h3>
+        <ul class="skill-list">
+          <li>Node.js, Express, Python, Django</li>
+          <li>PostgreSQL, MongoDB, Redis</li>
+          <li>RESTful APIs, GraphQL, JWT authentication</li>
+          <li>Prisma ORM, server deployment (AWS, Vercel), testing (Jest)</li>
+        </ul>
+      </div>
+      <div class="skill-category">
+  <h3>Database</h3>
+  <ul class="skill-list">
+    <li>PostgreSQL  relational database for structured data</li>
+    <li>MongoDB flexible NoSQL database</li>
+    <li>Redis caching & session management</li>
+    <li>Prisma ORM easy database querying with type safety</li>
+    <li>Database Design & Normalization schema design & optimization</li>
+  </ul>
+</div>
+      <div class="skill-category">
+        <h3>Tools & Others</h3>
+        <ul class="skill-list">
+          <li>Git & GitHub</li>
+          <li>Docker</li>
+          <li>AWS & Vercel</li>
+          <li>Jest & Testing</li>
+          <li>Agile Methods</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about" style="background-image: url('your-about-image.jpg');">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">Get to know me better</p>
+    <p>
+     I'm a 2nd-year Creative Computing student at Bath Spa University, passionate about building web and app experiences that combine creativity and technology. I enjoy turning ideas into interactive projects, exploring modern web frameworks, and experimenting with design and animation. Always eager to learn, I'm focused on developing my skills in full-stack development, UI/UX design, and innovative digital solutions.
+    </p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-subtitle">I'm always open to discussing new projects and opportunities</p>
+    <div class="contact-info">
+      <p>Email: <a href="mailto:dreijose14@gmail.com">dreijose14@gmail.com</a></p>
+      <p>Contact Number: <a href="#">+971547842230</a></p>
+      <p>GitHub: <a href="#">github.com/jandrei</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Jan Cabanatan. Designed & Built with passion.</p>
+</footer>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jan Cabanatan - Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #e4e4e7;
+    background: #0a0a0a;
+    overflow-x: hidden;
+  }
+  
+  header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+  
+  .nav-links a {
+    color: #a1a1aa;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  
+  .nav-links a:hover {
+    color: #e4e4e7;
+  }
+  
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s ease;
+  }
+  
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+  
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    margin-top: 80px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.7);
+    z-index: 0;
+  }
+  
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite;
+    z-index: 0;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+</style>
+</head>
+
+<body>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const backgroundImages = {
+      home: "Galaxy.jpg",
+      projects: "Galaxy 1.jpg",
+      skills: "Blackhole.jpg",
+      about: "Andromeda.jpg"
+    };
+
+    document.getElementById("home").style.backgroundImage =
+      `url('${backgroundImages.home}')`;
+
+    document.getElementById("projects").style.backgroundImage =
+      `url('${backgroundImages.projects}')`;
+
+    document.getElementById("skills").style.backgroundImage =
+      `url('${backgroundImages.skills}')`;
+
+    document.getElementById("about").style.backgroundImage =
+      `url('${backgroundImages.about}')`;
+  });
+</script>
+
+</body>
+</html>
+
+
+
+</body>
+</html>
